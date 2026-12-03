@@ -361,7 +361,7 @@ Brytningspunkt ved flat pris = 40 øre/kWh</div>
   var nf0 = new Intl.NumberFormat('nb-NO', {maximumFractionDigits:0});
   var nf1 = new Intl.NumberFormat('nb-NO', {minimumFractionDigits:1, maximumFractionDigits:1});
   var nf2 = new Intl.NumberFormat('nb-NO', {minimumFractionDigits:2, maximumFractionDigits:2});
-  function kr(x){ return nf0.format(Math.round(x)) + ' kr'; }
+  function kr(x){ return nf0.format(Math.round(x / 100)) + ' kr'; }
   function ore(x){ return nf1.format(x) + ' øre'; }
 
   var RATES = {
