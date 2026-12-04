@@ -38,6 +38,7 @@
   .stat-card .v{font-size:26px;font-weight:820;letter-spacing:-.03em;margin-top:4px}
   .stat-card .n{font-size:12.5px;color:var(--sub);margin-top:4px;line-height:1.5}
   .win{outline:2px solid var(--good);outline-offset:-2px}
+  #calcNote{display:block}
 </style>
 <script type="application/ld+json">
 {
@@ -227,7 +228,7 @@
               <span><i style="background:#0b6b5f"></i>Norgespris</span>
               <span><i style="background:#b4561c"></i>Str&oslash;mst&oslash;tte</span>
             </div>
-            <svg class="linechart" id="chart" viewBox="0 0 700 280" role="img" aria-label="Graf som viser månedskostnad for Norgespris og strømstøtte ved ulike spotpriser"></svg>
+            <svg class="linechart" id="chart" viewBox="0 0 700 300" role="img" aria-label="Graf som viser månedskostnad for Norgespris og strømstøtte ved ulike spotpriser"></svg>
           </div>
         </div>
         <div class="result-foot"><span>Per måned, inkl. mva</span><span id="footYear">2026-satser · regjeringen.no</span></div>
@@ -247,7 +248,7 @@
 Strømstøtte = spot, når spot ≤ 77 øre
 Strømstøtte = 0,1 × spot + 69,3 øre, når spot &gt; 77 øre
 Brytningspunkt ved flat pris = 40 øre/kWh</div>
-      <p>I virkeligheten er ikke prisen flat. Strømstøtten regnes time for time, og en time med 200 øre gir 110,7 øre i støtte, mens en time med 40 øre gir null. Gjennomsnittet av støtten blir høyere enn støtten på gjennomsnittsprisen. Det er derfor prisvariasjon flytter brytningspunktet nedover: svinger prisen rundt 60 øre, kan støtten slå Norgespris selv om snittet er over 40 øre.</p>
+      <p>I virkeligheten er ikke prisen flat. Strømstøtten regnes time for time, og en time med 200 øre gir 110,7 øre i støtte, mens en time med 40 øre gir null. Gjennomsnittet av støtten blir derfor høyere enn støtten på gjennomsnittsprisen – støtten er mest verdt i måneder med store svingninger. Men fordi terskelen er 77 øre, flytter dette brytningspunktet bare litt: skal støtten slå 40 øre, må så stor del av forbruket ligge i timer over 77 øre at snittprisen nesten alltid er høy. For de fleste prisprofiler ligger brytningspunktet nær 40 øre, og kalkulatoren viser det nøyaktige tallet for din variasjon.</p>
 
       <h3>Taket på 5 000 kWh</h3>
       <p>Begge ordningene gjelder de første 5 000 kWh per måned per målepunkt. Forbruker du mer, betaler du spotpris for resten – også med Norgespris. Et vanlig hus på 120 m² bruker typisk 1 000–2 000 kWh i måneden, så taket treffer først og fremst store hus med oppvarming på strøm i kalde måneder.</p>
@@ -487,7 +488,7 @@ Brytningspunkt ved flat pris = 40 øre/kWh</div>
 
   function drawChart(o, c){
     var svg = $('chart');
-    var W = 700, H = 280, L = 56, R = 12, T = 14, B = 34;
+    var W = 700, H = 300, L = 56, R = 12, T = 14, B = 52;
     var spots = [], i;
     for (i = 20; i <= 160; i += 5) spots.push(i);
     var series = {np: [], st: []}, maxY = 0, minY = Infinity;
@@ -506,12 +507,12 @@ Brytningspunkt ved flat pris = 40 øre/kWh</div>
     for (var g = 0; g <= 4; g++){
       var val = minY + (yMax - minY) * g / 4;
       parts.push('<line x1="' + L + '" x2="' + (W - R) + '" y1="' + y(val).toFixed(1) + '" y2="' + y(val).toFixed(1) + '" stroke="#dfe5e2" stroke-width="1"/>');
-      parts.push('<text x="' + (L - 7) + '" y="' + (y(val) + 4).toFixed(1) + '" text-anchor="end" font-size="10" fill="#7a8580">' + nf0.format(Math.round(val)) + '</text>');
+      parts.push('<text x="' + (L - 7) + '" y="' + (y(val) + 4).toFixed(1) + '" text-anchor="end" font-size="10" fill="#7a8580">' + nf0.format(Math.round(val / 100)) + '</text>');
     }
     [20, 40, 60, 80, 100, 120, 140, 160].forEach(function(s){
-      parts.push('<text x="' + x(s).toFixed(1) + '" y="' + (H - 12) + '" text-anchor="middle" font-size="10" fill="#7a8580">' + s + '</text>');
+      parts.push('<text x="' + x(s).toFixed(1) + '" y="' + (H - 26) + '" text-anchor="middle" font-size="10" fill="#7a8580">' + s + '</text>');
     });
-    parts.push('<text x="' + ((L + W - R) / 2) + '" y="' + (H - 1) + '" text-anchor="middle" font-size="10" fill="#7a8580">spotpris, øre/kWh ekskl. mva</text>');
+    parts.push('<text x="' + ((L + W - R) / 2) + '" y="' + (H - 6) + '" text-anchor="middle" font-size="10" fill="#7a8580">spotpris, øre/kWh ekskl. mva</text>');
     parts.push('<path d="' + path(series.np) + '" fill="none" stroke="#0b6b5f" stroke-width="2.4"/>');
     parts.push('<path d="' + path(series.st) + '" fill="none" stroke="#b4561c" stroke-width="2.4" stroke-dasharray="0"/>');
     var cur = compute(o);
