@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<title>Åtte spørsmål om Norgespris: bestilling, hytte, tak og overgangen til 2027</title>
+<meta name="description" content="Må jeg bestille på nytt hvert år? Gjelder Norgespris for hytta? Hva skjer om jeg bruker mer enn 5 000 kWh? Får jeg strømstøtte automatisk? Svarene med regjeringens og Elhubs regler.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b6b5f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b6b5f'/%3E%3Ctext x='32' y='45' font-size='30' font-family='sans-serif' font-weight='700' text-anchor='middle' fill='%23fff'%3E%E2%9A%A1%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+<style>
+  :root{--brand:#0b6b5f;--brand-dark:#0a5a50;--brand-soft:#e6f3ef;--accent:#b4561c;--accent-soft:#fdf1e6}
+  @media (prefers-color-scheme: dark){:root{--brand:#79d3bd;--brand-dark:#5cb8a1;--brand-soft:#10241f;--accent:#f0b070;--accent-soft:#2b1f12}}
+  .chart-card{margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 12px 6px}
+  .chart-card h3{font-size:14px;margin:0 0 2px}
+  .chart-card p{font-size:12.5px;color:var(--sub);margin:0 0 8px}
+  .legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--sub);margin:2px 0 6px}
+  .legend i{display:inline-block;width:14px;height:3px;border-radius:2px;margin-right:5px;vertical-align:middle}
+  svg.linechart{width:100%;height:auto;display:block;overflow:visible}
+  .badge-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+  .badge{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:12.5px;color:var(--ink-2);font-weight:600}
+  .badge b{color:var(--brand);font-weight:800}
+  .two-col{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
+  @media(max-width:640px){.two-col{grid-template-columns:1fr}}
+  .stat-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 15px}
+  .stat-card .t{font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--sub)}
+  .stat-card .v{font-size:26px;font-weight:820;letter-spacing:-.03em;margin-top:4px}
+  .stat-card .n{font-size:12.5px;color:var(--sub);margin-top:4px;line-height:1.5}
+  .win{outline:2px solid var(--good);outline-offset:-2px}
+  #calcNote{display:block}
+</style>
+<style>
+/* guide pages: minimal additions, safe on every subsite */
+.g-hero{padding:34px 0 6px}
+.g-hero h1{font-size:clamp(26px,4.4vw,40px);line-height:1.18;letter-spacing:-.02em;margin:.28em 0 .4em}
+.g-hero .lede{font-size:17px;line-height:1.62;max-width:62ch}
+.g-eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:750;letter-spacing:.06em;text-transform:uppercase;opacity:.85}
+.g-eyebrow .dot{width:8px;height:8px;border-radius:50%;background:currentColor;opacity:.55;display:inline-block}
+.g-nav{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 4px}
+.g-nav a{display:inline-block;font-size:13px;font-weight:650;text-decoration:none;border:1px solid rgba(128,128,128,.4);border-radius:999px;padding:7px 13px;color:inherit}
+.g-nav a[aria-current="page"]{background:rgba(128,128,128,.14);font-weight:800}
+.g-sec{padding:26px 0 8px;border-top:1px solid rgba(128,128,128,.22);margin-top:26px}
+.g-sec h2{font-size:clamp(21px,3vw,27px);line-height:1.25;letter-spacing:-.01em;margin:0 0 .5em}
+.g-sec h3{font-size:17.5px;margin:1.5em 0 .4em}
+.g-sec p,.g-sec li{line-height:1.72;font-size:16px}
+.g-sec p{margin:.7em 0}
+.g-prose{max-width:74ch}
+.g-tbl{width:100%;border-collapse:collapse;margin:14px 0;font-size:14.5px}
+.g-tbl th,.g-tbl td{border:1px solid rgba(128,128,128,.32);padding:8px 10px;text-align:left;vertical-align:top;line-height:1.5}
+.g-tbl th{background:rgba(128,128,128,.10);font-weight:750}
+.g-tbl td.r,.g-tbl th.r{text-align:right;font-variant-numeric:tabular-nums}
+.g-tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.g-note{border-left:4px solid currentColor;background:rgba(128,128,128,.07);border-radius:0 10px 10px 0;padding:12px 16px;margin:16px 0;font-size:15px;line-height:1.65}
+.g-kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin:14px 0}
+.g-kv>div{border:1px solid rgba(128,128,128,.3);border-radius:12px;padding:12px 14px}
+.g-kv .t{font-size:11.5px;font-weight:750;letter-spacing:.05em;text-transform:uppercase;opacity:.75}
+.g-kv .v{font-size:22px;font-weight:800;letter-spacing:-.02em;margin-top:2px}
+.g-kv .n{font-size:12.5px;opacity:.8;margin-top:3px;line-height:1.45}
+.g-faq detail,.g-faq details{border-bottom:1px solid rgba(128,128,128,.25);padding:12px 0}
+.g-faq summary{font-weight:700;cursor:pointer;font-size:16px;line-height:1.45}
+.g-faq details p{margin:.55em 0 0;font-size:15.5px;line-height:1.68}
+.g-src{list-style:none;padding:0;margin:12px 0}
+.g-src li{padding:9px 0 9px 0;border-bottom:1px dashed rgba(128,128,128,.3);font-size:14.5px;line-height:1.6}
+.g-src a{word-break:break-word}
+.g-small{font-size:13px;line-height:1.6;opacity:.82}
+.g-cta{display:inline-block;margin:6px 8px 0 0;padding:11px 18px;border-radius:999px;background:currentColor;text-decoration:none;font-weight:750;font-size:15px}
+.g-cta span{color:#fff;mix-blend-mode:normal}
+.g-step{counter-reset:s;list-style:none;padding:0;margin:12px 0}
+.g-step>li{position:relative;padding:0 0 14px 42px;counter-increment:s;font-size:15.5px;line-height:1.65}
+.g-step>li:before{content:counter(s);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;background:rgba(128,128,128,.16);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px}
+.g-calc{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(128,128,128,.4);border-radius:10px;padding:9px 14px;text-decoration:none;color:inherit;font-weight:700;font-size:15px;margin:14px 0}
+</style>
+</head>
+<body>
+
+<a class="skip" href="./#calc">Gå til kalkulatoren</a>
+
+<header class="site-header">
+  <div class="head-inner">
+    <a class="brand" href="./"><span class="brand-mark">⚡</span><span class="full">Kraftpris Lab</span></a>
+    <nav class="nav" aria-label="Hovedmeny">
+      <a href="./#calc" aria-current="page">Kalkulator</a>
+      <a href="./#slik" class="opt">Slik virker det</a>
+      <a href="./#tall" class="opt">Tallene</a>
+      <a href="./#faq">Spørsmål</a>
+      <a href="./#kilder">Kilder</a>
+    </nav>
+  </div>
+</header>
+
+
+<main>
+<div class="wrap">
+<section class="g-hero">
+  <span class="g-eyebrow"><span class="dot"></span>Norge · Spørsmål · 7. desember 2026</span>
+  <h1>Åtte spørsmål om Norgespris</h1>
+  <p class="lede">Norgespris er en frivillig ordning med kalenderårsbinding og et eget tak. Her er spørsmålene som avgjør om du faktisk får den prisen du tror.</p>
+  <nav class="g-nav" aria-label="Sidens deler">
+    <a href="./">Kalkulator</a>
+    <a href="./norgespris-2026-guide.html">Guide</a>
+    <a href="./norgespris-2026-eksempler.html">Regneeksempler</a>
+    <a href="./norgespris-2026-sporsmal.html" aria-current="page">Spørsmål</a>
+  </nav>
+</section>
+
+<section class="g-sec g-prose g-faq" id="faq">
+  <h2>Ofte stilte spørsmål</h2>
+
+  <details open><summary>Må jeg bestille Norgespris på nytt for 2027?</summary>
+    <p>Ja. Avtalen gjelder for ett kalenderår om gangen og må bestilles på nytt, selv om du har Norgespris i dag. Uten ny bestilling avsluttes ordningen automatisk 31. desember 2026, og du går tilbake til ordinær strømstøtte. Bestillingsløsningen for 2027 åpner tirsdag 5. januar 2027; bestiller du innen 14. januar, gjelder Norgespris fra 1. januar 2027.</p>
+  </details>
+
+  <details><summary>Gjelder Norgespris for hytta?</summary>
+    <p>Ja, for fritidsbolig opptil 1 000 kWh i måneden. Strømstøtten gjelder derimot ikke for hytter, bortsett fra for dem som har fritidsboligen som folkeregistrert adresse. For en vanlig hytte er altså Norgespris det eneste alternativet hvis du vil ha beskyttelse mot høye priser — og uten den betaler du full spotpris.</p>
+  </details>
+
+  <details><summary>Hva skjer hvis jeg bruker mer enn 5 000 kWh i måneden?</summary>
+    <p>Forbruk over 5 000 kWh er ikke omfattet av Norgespris og heller ikke av strømstøtten. Den delen faktureres til spotprisen i strømavtalen din. I praksis betaler du Norgespris for de første 5 000 kWh og spotpris for resten — uten støtte på toppen.</p>
+  </details>
+
+  <details><summary>Får jeg strømstøtte automatisk?</summary>
+    <p>Ja. Strømstøtten gis til husholdninger med egen strømmåler uten at du gjør noe, og trekkes fra på nettleiefakturaen. Den beregnes time for time ut fra spotprisen i ditt prisområde, og gjelder forbruk opptil 5 000 kWh i måneden. Har du Norgespris, har du ikke rett til ordinær strømstøtte i tillegg.</p>
+  </details>
+
+  <details><summary>Hvorfor blir Norgespris dyrere når strømmen er billig?</summary>
+    <p>Fordi du har byttet spotprisen mot en fast pris. Når spotprisen er under 40 øre, betaler du 40 øre likevel, og staten mottar differansen. Ved 20 øre spot betaler du det dobbelte av markedsprisen. Det er den prisen du betaler for forutsigbarhet, og den er grunnen til at Norgespris ikke passer for alle.</p>
+  </details>
+
+  <details><summary>Er 40 øre prisen jeg ser på regningen?</summary>
+    <p>Nei. 40 øre er prisen eksklusiv mva; med 25 prosent mva blir det 50 øre per kWh. På toppen kommer påslaget fra strømleverandøren, elavgift på 7,13 øre og Enova-avgift på 1 øre per kWh, alle eksklusiv mva. Skal du sammenligne med en spotpris, må begge regnes med eller begge uten mva.</p>
+  </details>
+
+  <details><summary>Blir Norgesprisen dyrere i 2027?</summary>
+    <p>Regjeringen har foreslått 45 øre per kWh eksklusiv mva for 2027 (56,25 øre inkludert), og en terskel for strømstøtten på 79 øre (98,75 øre inkludert). Forslaget var per 7. desember 2026 til behandling i Stortinget. Blir det vedtatt, flytter brytpunktet mellom de to ordningene seg fra 40 til 45 øre.</p>
+  </details>
+
+  <details><summary>Kan jeg ha Norgespris og strømstøtte samtidig?</summary>
+    <p>Nei. Har du avtale om Norgespris, har du ikke rett til ordinær strømstøtte i tillegg. Ordningene er alternativer, og begge administreres gjennom nettselskapet. Det er derfor valget er reelt: du må vite hvilken som lønner seg for ditt forbruk og ditt prisområde.</p>
+  </details>
+</section>
+
+<section class="g-sec g-prose">
+  <h2>Regn på ditt eget forbruk</h2>
+  <p><a href="./">Kalkulatoren</a> sammenligner de to ordningene for din kWh-mengde og spotpris. <a href="./norgespris-2026-eksempler.html">Regneeksemplene</a> viser fem typiske regninger, og <a href="./norgespris-2026-guide.html">guiden</a> forklarer brytpunktet på 40 øre og hva som skjer i 2027.</p>
+</section>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"FAQPage",
+  "mainEntity":[
+    {"@type":"Question","name":"Må jeg bestille Norgespris på nytt for 2027?","acceptedAnswer":{"@type":"Answer","text":"Ja. Avtalen gjelder for ett kalenderår om gangen og må bestilles på nytt, selv om du har Norgespris i dag. Uten ny bestilling avsluttes ordningen automatisk 31. desember 2026, og du går tilbake til ordinær strømstøtte. Bestillingsløsningen for 2027 åpner tirsdag 5. januar 2027; bestiller du innen 14. januar, gjelder Norgespris fra 1. januar 2027."}},
+    {"@type":"Question","name":"Gjelder Norgespris for hytta?","acceptedAnswer":{"@type":"Answer","text":"Ja, for fritidsbolig opptil 1 000 kWh i måneden. Strømstøtten gjelder derimot ikke for hytter, bortsett fra for dem som har fritidsboligen som folkeregistrert adresse. For en vanlig hytte er altså Norgespris det eneste alternativet hvis du vil ha beskyttelse mot høye priser — og uten den betaler du full spotpris."}},
+    {"@type":"Question","name":"Hva skjer hvis jeg bruker mer enn 5 000 kWh i måneden?","acceptedAnswer":{"@type":"Answer","text":"Forbruk over 5 000 kWh er ikke omfattet av Norgespris og heller ikke av strømstøtten. Den delen faktureres til spotprisen i strømavtalen din. I praksis betaler du Norgespris for de første 5 000 kWh og spotpris for resten — uten støtte på toppen."}},
+    {"@type":"Question","name":"Får jeg strømstøtte automatisk?","acceptedAnswer":{"@type":"Answer","text":"Ja. Strømstøtten gis til husholdninger med egen strømmåler uten at du gjør noe, og trekkes fra på nettleiefakturaen. Den beregnes time for time ut fra spotprisen i ditt prisområde, og gjelder forbruk opptil 5 000 kWh i måneden. Har du Norgespris, har du ikke rett til ordinær strømstøtte i tillegg."}},
+    {"@type":"Question","name":"Hvorfor blir Norgespris dyrere når strømmen er billig?","acceptedAnswer":{"@type":"Answer","text":"Fordi du har byttet spotprisen mot en fast pris. Når spotprisen er under 40 øre, betaler du 40 øre likevel, og staten mottar differansen. Ved 20 øre spot betaler du det dobbelte av markedsprisen. Det er den prisen du betaler for forutsigbarhet, og den er grunnen til at Norgespris ikke passer for alle."}},
+    {"@type":"Question","name":"Er 40 øre prisen jeg ser på regningen?","acceptedAnswer":{"@type":"Answer","text":"Nei. 40 øre er prisen eksklusiv mva; med 25 prosent mva blir det 50 øre per kWh. På toppen kommer påslaget fra strømleverandøren, elavgift på 7,13 øre og Enova-avgift på 1 øre per kWh, alle eksklusiv mva. Skal du sammenligne med en spotpris, må begge regnes med eller begge uten mva."}},
+    {"@type":"Question","name":"Blir Norgesprisen dyrere i 2027?","acceptedAnswer":{"@type":"Answer","text":"Regjeringen har foreslått 45 øre per kWh eksklusiv mva for 2027 (56,25 øre inkludert), og en terskel for strømstøtten på 79 øre (98,75 øre inkludert). Forslaget var per 7. desember 2026 til behandling i Stortinget. Blir det vedtatt, flytter brytpunktet mellom de to ordningene seg fra 40 til 45 øre."}},
+    {"@type":"Question","name":"Kan jeg ha Norgespris og strømstøtte samtidig?","acceptedAnswer":{"@type":"Answer","text":"Nei. Har du avtale om Norgespris, har du ikke rett til ordinær strømstøtte i tillegg. Ordningene er alternativer, og begge administreres gjennom nettselskapet. Det er derfor valget er reelt: du må vite hvilken som lønner seg for ditt forbruk og ditt prisområde."}}
+  ]
+}
+</script>
+</div>
+</main>
+
+
+
+<section class="section rc-method" id="rc-method">
+  <h2>Slik regner vi – og hva som ikke er med</h2>
+  <p><b>Strømkostnad = forbruk (kWh) × strømpris + elavgift + mva</b>, minus strømstøtte for den delen av prisen som ligger over 77 øre/kWh (90 prosent dekkes), men bare for de første 5 000 kWh per måned. Norgespris på 40 øre/kWh sammenlignes med spotpris + støtte for samme forbruk, og brytningspunktet er forbruket der de to koster det samme.</p><ul><li>Strømstøtten regnes måned for måned ut fra månedens gjennomsnittspris i prisområdet; her fordeles årsforbruket jevnt over året.</li><li>Nettleie, påslag fra leverandøren og avtalegebyr er ikke med mindre du legger dem inn selv.</li><li>Elavgift og mva er satsene for 2026; de endres ved årsskiftet, og Norgespris gjelder bare husholdninger som oppfyller vilkårene.</li><li>Beregningen er et anslag, ikke et tilbud fra nettselskapet ditt.</li></ul>
+</section>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="./"><span class="brand-mark">⚡</span><span class="full">Kraftpris Lab</span></a>
+        <p class="foot-note">Gratis strøm- og avgiftskalkulatorer for norske husholdninger. Alt regnes i nettleseren din.</p>
+      </div>
+      <div>
+        <h3>Verktøy</h3>
+        <ul>
+          <li><a href="./">Norgespris mot strømstøtte</a></li>
+          <li><a href="https://rulecalc.io/se-calc/">ISK-skatt (Sverige)</a></li>
+          <li><a href="https://rulecalc.io/dk-calc/">Skatteberegner (Danmark)</a></li>
+          <li><a href="https://rulecalc.io/">Alle gratisverktøy</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Om</h3>
+        <ul>
+          <li><a href="privacy.html">Personvern</a></li>
+          <li><a href="#kilder">Kilder</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="foot-note">© 2026 Kraftpris Lab · Satser kontrollert 4. desember 2026 · Ikke tilknyttet regjeringen eller NVE.</p>
+  </div>
+<p class="rc-shop" style="margin:16px 0 0;font:inherit;line-height:1.6;opacity:.9"><a href="https://7118239603124.gumroad.com/" target="_blank" rel="sponsored noopener" style="color:inherit">Kits og utskrivbare puslespillbøker</a><span style="opacity:.7"> · Gumroad</span></p>
+  <nav class="rc-legal" data-rc-legal="1" aria-label="Om siden" style="margin:18px 0 0;padding-top:12px;font-size:13.5px;line-height:1.9"><a href="https://rulecalc.io/en/about.html">Om</a> &middot; <a href="https://rulecalc.io/en/terms.html">Vilkår</a> &middot; <a href="https://rulecalc.io/en/contact.html">Kontakt</a></nav>
+</footer>
+</body>
+</html>
