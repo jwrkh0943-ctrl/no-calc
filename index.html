@@ -212,7 +212,7 @@
             <thead><tr><th>Post</th><th class="r">Norgespris</th><th class="r">Strømstøtte</th></tr></thead>
             <tbody>
               <tr><td>Kraftpris<small id="rKraftNote">40 øre på de første 5 000 kWh</small></td><td class="r" id="rKraftNp">—</td><td class="r" id="rKraftSt">—</td></tr>
-              <tr><td>Strømstøtte<small>90 % av spot over terskelen</small></td><td class="r" id="rStotteNp">—</td><td class="r" id="rStotteSt">—</td></tr>
+              <tr><td>Strømstøtte<small>90 % av spot over terskelen, kun de første 5 000 kWh</small></td><td class="r" id="rStotteNp">—</td><td class="r" id="rStotteSt">—</td></tr>
               <tr><td>Påslag</td><td class="r" id="rPaaslagNp">—</td><td class="r" id="rPaaslagSt">—</td></tr>
               <tr><td>Elavgift<small>7,13 øre/kWh i 2026</small></td><td class="r" id="rElNp">—</td><td class="r" id="rElSt">—</td></tr>
               <tr><td>Enova-avgift<small>1,0 øre/kWh</small></td><td class="r" id="rEnovaNp">—</td><td class="r" id="rEnovaSt">—</td></tr>
@@ -333,7 +333,7 @@ Brytningspunkt ved flat pris = 40 øre/kWh</div>
 
 <section class="section rc-method" id="rc-method">
   <h2>Slik regner vi – og hva som ikke er med</h2>
-  <p><b>Strømkostnad = forbruk (kWh) × strømpris + elavgift + mva</b>, minus strømstøtte for den delen av prisen som ligger over 77 øre/kWh (90 prosent dekkes). Norgespris på 40 øre/kWh sammenlignes med spotpris + støtte for samme forbruk, og brytningspunktet er forbruket der de to koster det samme.</p><ul><li>Strømstøtten regnes måned for måned ut fra månedens gjennomsnittspris i prisområdet; her fordeles årsforbruket jevnt over året.</li><li>Nettleie, påslag fra leverandøren og avtalegebyr er ikke med mindre du legger dem inn selv.</li><li>Elavgift og mva er satsene for 2026; de endres ved årsskiftet, og Norgespris gjelder bare husholdninger som oppfyller vilkårene.</li><li>Beregningen er et anslag, ikke et tilbud fra nettselskapet ditt.</li></ul>
+  <p><b>Strømkostnad = forbruk (kWh) × strømpris + elavgift + mva</b>, minus strømstøtte for den delen av prisen som ligger over 77 øre/kWh (90 prosent dekkes), men bare for de første 5 000 kWh per måned. Norgespris på 40 øre/kWh sammenlignes med spotpris + støtte for samme forbruk, og brytningspunktet er forbruket der de to koster det samme.</p><ul><li>Strømstøtten regnes måned for måned ut fra månedens gjennomsnittspris i prisområdet; her fordeles årsforbruket jevnt over året.</li><li>Nettleie, påslag fra leverandøren og avtalegebyr er ikke med mindre du legger dem inn selv.</li><li>Elavgift og mva er satsene for 2026; de endres ved årsskiftet, og Norgespris gjelder bare husholdninger som oppfyller vilkårene.</li><li>Beregningen er et anslag, ikke et tilbud fra nettselskapet ditt.</li></ul>
 </section>
 <footer class="site-footer">
   <div class="wrap">
@@ -402,7 +402,9 @@ Brytningspunkt ved flat pris = 40 øre/kWh</div>
 
     var npKraft = base * R.np + over * o.spot;
     var stKraft = o.kwh * o.spot;
-    var stStotte = -o.kwh * stottePerKwh;
+    /* Strømstøtten gis bare for de første 5 000 kWh (eller 1 000 kWh for fritidsbolig)
+       per måned per målepunkt. Forbruk over taket betales til full spotpris uten støtte. */
+    var stStotte = -base * stottePerKwh;
 
     var paaslag = o.kwh * o.paaslag;
     var el = o.kwh * R.elavgift;
@@ -426,7 +428,7 @@ Brytningspunkt ved flat pris = 40 øre/kWh</div>
       npMva: npMva, stMva: stMva,
       stottePerKwh: stottePerKwh,
       effNp: base > 0 ? (npKraft / o.kwh) : 0,
-      effSt: o.spot - stottePerKwh,
+      effSt: o.kwh > 0 ? (stKraft + stStotte) / o.kwh : 0,
       year: o.year, cap: o.cap
     };
   }
