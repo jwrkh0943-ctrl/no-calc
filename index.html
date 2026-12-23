@@ -53,7 +53,7 @@
   "isAccessibleForFree":true,
   "offers":{"@type":"Offer","price":"0","priceCurrency":"NOK"},
   "description":"Beregner månedlig strømkostnad med Norgespris (40 øre/kWh ekskl. mva ut 2026) mot strømstøtte (90 prosent av spotpris over 77 øre/kWh i 2026), inkludert forbrukstaket på 5 000 kWh, påslag, elavgift, Enova-avgift og 25 prosent mva.",
-  "featureList":["Norgespris 2026: 40 øre/kWh ekskl. mva","Strømstøtte 2026: 77 øre terskel, 90 prosent støtte","Forbrukstak 5 000 kWh per måned for begge ordninger","Elavgift 7,13 øre/kWh og Enova 1,0 øre/kWh","Brytningspunkt for spotpris","Timevariasjon viser at støtten er mer verdt når prisen svinger","Sammenligning med foreslått 2027-nivå (45 øre / 79 øre)"]
+  "featureList":["Norgespris 2026: 40 øre/kWh ekskl. mva","Strømstøtte 2026: 77 øre terskel, 90 prosent støtte","Forbrukstak 5 000 kWh per måned for begge ordninger","Elavgift 7,13 øre/kWh og Enova 1,0 øre/kWh","Brytningspunkt for spotpris","Timevariasjon viser at støtten er mer verdt når prisen svinger","Sammenligning med vedtatt 2027-nivå (45 øre / 79 øre, elavgift 7,32 øre)"]
 }
 </script>
 <script type="application/ld+json">
@@ -75,7 +75,7 @@
     {"@type":"Question","name":"Hvor mye er strømstøtten i 2026?","acceptedAnswer":{"@type":"Answer","text":"I 2026 dekker strømstøtten 90 prosent av spotprisen over 77 øre per kWh eksklusiv mva, time for time. Støtten gis for de første 5 000 kWh per måned per målepunkt, og trekkes automatisk fra på nettleiefakturaen."}},
     {"@type":"Question","name":"Når lønner Norgespris seg?","acceptedAnswer":{"@type":"Answer","text":"Med flat spotpris lønner Norgespris seg så snart gjennomsnittlig spotpris er over 40 øre per kWh, fordi strømstøtten først virker over 77 øre og aldri gir en lavere effektiv pris enn 77 øre når den først slår inn. Svinger prisen mye, blir støtten mer verdt, og brytningspunktet flytter seg nedover – kalkulatoren viser tallet for din prisvariasjon."}},
     {"@type":"Question","name":"Gjelder Norgespris hele strømregningen?","acceptedAnswer":{"@type":"Answer","text":"Nei. Norgespris gjelder selve kraftprisen. Nettleie, påslag fra strømleverandøren, elavgift, Enova-avgiften på 1 øre/kWh og mva kommer i tillegg og er like i begge ordninger."}},
-    {"@type":"Question","name":"Hva skjer 1. januar 2027?","acceptedAnswer":{"@type":"Answer","text":"Norgesprisen på 40 øre gjelder ut 2026. Regjeringen har foreslått 45 øre/kWh ekskl. mva for 2027, og strømstøttens terskel er foreslått prisjustert fra 77 til 79 øre. Du må bestille Norgespris på nytt for 2027 hvis du fortsatt vil ha den."}},
+    {"@type":"Question","name":"Hva skjer 1. januar 2027?","acceptedAnswer":{"@type":"Answer","text":"Norgesprisen på 40 øre gjelder ut 2026. Fra 1. januar 2027 er Norgespris vedtatt til 45 øre/kWh ekskl. mva (56,25 øre inkl. mva), strømstøttens terskel til 79 øre (90 prosent over) og elavgiften til 7,32 øre/kWh. Du må bestille Norgespris på nytt for 2027: bestillingen åpner 5. januar, og innen 20. januar gjelder prisen fra 1. januar."}},
     {"@type":"Question","name":"Er Norgespris alltid billigere enn spotpris?","acceptedAnswer":{"@type":"Answer","text":"Nei. Når spotprisen er under 40 øre, betaler du mer med Norgespris enn med en vanlig spotavtale, fordi du da betaler 40 øre selv om markedet er billigere. Norgespris er en forsikring mot høye priser, ikke en garanti for lavest pris i hver time."}},
     {"@type":"Question","name":"Regnes mva før eller etter strømstøtten?","acceptedAnswer":{"@type":"Answer","text":"Støtten beregnes på spotpris eksklusiv mva. Kalkulatoren legger 25 prosent mva på netto strømkostnad etter at støtten er trukket fra, som er slik støtten gjøres opp på fakturaen. Skru av mva-bryteren for å se alle tall eksklusiv mva."}},
     {"@type":"Question","name":"Gjelder kalkulatoren fritidsbolig?","acceptedAnswer":{"@type":"Answer","text":"Ja, men taket er 1 000 kWh per måned for fritidsboliger. Bytt forbrukstak i kalkulatoren til 1 000 kWh, eller legg inn forbruket ditt og les taket som gjelder for din målepunkttype. Les mer om reglene på regjeringen.no."}}
@@ -102,7 +102,7 @@
 <main>
 <div class="wrap">
   <section class="hero">
-    <span class="eyebrow"><span class="dot"></span>2026-satser · kontrollert 4. desember 2026</span>
+    <span class="eyebrow"><span class="dot"></span>2026-satser · 2027-satser vedtatt · kontrollert 23. desember 2026</span>
     <h1>Norgespris eller strømstøtte? Se hva strømmen faktisk koster deg i <span class="hl">2026</span>.</h1>
 <div class="rc-local-badge" role="note" style="display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px 8px;max-width:100%;margin:12px 0 0;padding:7px 13px;border:1px solid rgba(128,128,128,.35);border-radius:14px;background:rgba(128,128,128,.10);color:inherit;font-size:12.5px;line-height:1.5;font-weight:600;letter-spacing:.005em;white-space:normal">🔒 100 % i nettleseren · Ingen påmelding · Tallene dine sendes ikke</div>
 
@@ -171,9 +171,9 @@
           <label for="year">År</label>
           <div class="input-row"><select id="year">
             <option value="2026" selected>2026 – 40 øre, terskel 77 øre</option>
-            <option value="2027">2027 – foreslått 45 øre, terskel 79 øre</option>
+            <option value="2027">2027 – 45 øre, terskel 79 øre, elavgift 7,32 øre</option>
           </select></div>
-          <div class="field-note">2027-tallene er regjeringens forslag i statsbudsjettet og er ikke endelig vedtatt.</div>
+          <div class="field-note">2027-tallene er vedtatt: Norgespris 45 øre/kWh og terskel 79 øre (forskrift 15.12.2026), elavgift 7,32 øre/kWh (Stortinget 14.12.2026).</div>
         </div>
 
         <div class="field">
@@ -214,7 +214,7 @@
               <tr><td>Kraftpris<small id="rKraftNote">40 øre på de første 5 000 kWh</small></td><td class="r" id="rKraftNp">—</td><td class="r" id="rKraftSt">—</td></tr>
               <tr><td>Strømstøtte<small>90 % av spot over terskelen, kun de første 5 000 kWh</small></td><td class="r" id="rStotteNp">—</td><td class="r" id="rStotteSt">—</td></tr>
               <tr><td>Påslag</td><td class="r" id="rPaaslagNp">—</td><td class="r" id="rPaaslagSt">—</td></tr>
-              <tr><td>Elavgift<small>7,13 øre/kWh i 2026</small></td><td class="r" id="rElNp">—</td><td class="r" id="rElSt">—</td></tr>
+              <tr><td>Elavgift<small>7,13 øre/kWh i 2026 · 7,32 øre i 2027</small></td><td class="r" id="rElNp">—</td><td class="r" id="rElSt">—</td></tr>
               <tr><td>Enova-avgift<small>1,0 øre/kWh</small></td><td class="r" id="rEnovaNp">—</td><td class="r" id="rEnovaSt">—</td></tr>
               <tr><td>Mva<small id="rMvaNote">25 % på netto kraftkostnad</small></td><td class="r" id="rMvaNp">—</td><td class="r" id="rMvaSt">—</td></tr>
               <tr class="total"><td>Sum per måned</td><td class="r" id="rTotNp">—</td><td class="r" id="rTotSt">—</td></tr>
@@ -277,19 +277,19 @@ Brytningspunkt ved flat pris = 40 øre/kWh</div>
       <p>Alle tall er hentet fra regjeringen.no, Skatteetaten og Lovdata i desember 2026. Elavgiften ble kraftig redusert fra 2026: fra 12,53 øre til 7,13 øre per kWh.</p>
       <div class="tbl-wrap">
         <table class="srctbl">
-          <thead><tr><th>Størrelse</th><th class="r">2025</th><th class="r">2026</th><th class="r">2027 (forslag)</th></tr></thead>
+          <thead><tr><th>Størrelse</th><th class="r">2025</th><th class="r">2026</th><th class="r">2027 (vedtatt)</th></tr></thead>
           <tbody>
             <tr><td>Norgespris, øre/kWh ekskl. mva</td><td class="r">40 (fra 1. okt.)</td><td class="r">40</td><td class="r">45</td></tr>
             <tr><td>Strømstøtte, terskel øre/kWh ekskl. mva</td><td class="r">75</td><td class="r">77</td><td class="r">79</td></tr>
             <tr><td>Støttegrad over terskel</td><td class="r">90 %</td><td class="r">90 %</td><td class="r">90 %</td></tr>
             <tr><td>Forbrukstak, bolig</td><td class="r">5 000 kWh/mnd</td><td class="r">5 000 kWh/mnd</td><td class="r">5 000 kWh/mnd</td></tr>
-            <tr><td>Elavgift, alminnelig sats</td><td class="r">12,53 øre</td><td class="r">7,13 øre</td><td class="r">ikke vedtatt</td></tr>
+            <tr><td>Elavgift, alminnelig sats</td><td class="r">12,53 øre</td><td class="r">7,13 øre</td><td class="r">7,32 øre</td></tr>
             <tr><td>Enova-avgift</td><td class="r">1,0 øre</td><td class="r">1,0 øre</td><td class="r">1,0 øre</td></tr>
             <tr><td>Mva på strøm</td><td class="r">25 %</td><td class="r">25 %</td><td class="r">25 %</td></tr>
           </tbody>
         </table>
       </div>
-      <p class="small">2027-tallene er regjeringens forslag i statsbudsjettet for 2027 (presentert 19. november 2026) og må vedtas i Stortinget før de er endelige. Kalkulatoren bruker dem bare hvis du velger 2027 selv.</p>
+      <p class="small">2027-tallene er vedtatt: Norgespris 45 øre/kWh og strømstøtteterskel 79 øre (forskrift 15. desember 2026, FOR-2026-12-15-2868 og FOR-2026-12-15-2909) og elavgift 7,32 øre/kWh (stortingsvedtak 14. desember 2026). Kalkulatoren bruker dem når du velger 2027.</p>
 
       <h3>Slik slår de to ordningene ut på en typisk måned</h3>
       <div class="tbl-wrap">
@@ -310,7 +310,7 @@ Brytningspunkt ved flat pris = 40 øre/kWh</div>
         <details><summary>Kan jeg ha Norgespris og strømstøtte samtidig?</summary><p>Nei. Velger du Norgespris, får du ikke strømstøtte i tillegg – Norgesprisen erstatter støtten. Har du ikke bestilt Norgespris, beholder du strømstøtten automatisk.</p></details>
         <details><summary>Hvem kan få Norgespris?</summary><p>Husholdninger med eget målepunkt, inkludert borettslag og sameier med fellesmålt husholdningsforbruk, og fritidsboliger (1 000 kWh tak). Næringskunder er ikke omfattet. Bestilling gjøres hos nettselskapet ditt.</p></details>
         <details><summary>Hvorfor stemmer ikke regnestykket helt med fakturaen?</summary><p>Fakturaen bygger på timepriser, nettleie med fastledd og eventuell effektavgift, og påslaget kan variere. Kalkulatoren isolerer kraftprisen og de faste satsene. Nettleien er lik i begge ordninger og er derfor utelatt.</p></details>
-        <details><summary>Hva om jeg bor i Nord-Norge?</summary><p>Husholdninger i Finnmark og deler av Nord-Troms er fritatt for elavgift. Skru av elavgiften i regnestykket ved å sette påslaget til 2 − 7,13 = −5,13 øre, eller les beløpene ekskl. avgift. Fritaket gjelder begge ordninger og endrer ikke valget mellom dem.</p></details>
+        <details><summary>Hva om jeg bor i Nord-Norge?</summary><p>Husholdninger i Finnmark og deler av Nord-Troms er fritatt for elavgift. Skru av elavgiften i regnestykket ved å sette påslaget til 2 − 7,32 = −5,32 øre (2027; i 2026: 2 − 7,13 = −5,13 øre), eller les beløpene ekskl. avgift. Fritaket gjelder begge ordninger og endrer ikke valget mellom dem.</p></details>
       </div>
     </div>
   </section>
@@ -319,12 +319,15 @@ Brytningspunkt ved flat pris = 40 øre/kWh</div>
     <div class="prose">
       <h2>Kilder og forbehold</h2>
       <ul class="bd-list">
-        <li><a href="https://www.regjeringen.no/no/tema/energi/strom/regjeringens-stromtiltak/id2900232/" rel="noopener">Regjeringen: Strømtiltak og Norgespris</a> – 40 øre ut 2026, foreslått 45 øre i 2027, terskel 77 øre i 2026 og 79 øre i 2027.</li>
+        <li><a href="https://www.regjeringen.no/no/tema/energi/strom/regjeringens-stromtiltak/id2900232/" rel="noopener">Regjeringen: Strømtiltak og Norgespris</a> – 40 øre ut 2026, 45 øre i 2027, terskel 77 øre i 2026 og 79 øre i 2027.</li>
+        <li><a href="https://lovdata.no/dokument/LTI/forskrift/2026-12-15-2909" rel="noopener">Lovdata: Forskrift om endring i forskrift om strømstønad (15.12.2026)</a> – terskel 79 øre og støttegrad 90 prosent fra 1. januar 2027.</li>
+        <li><a href="https://lovdata.no/static/lovtidend/ltavd1/2026/sf-20261215-2868.pdf" rel="noopener">Lovdata: Forskrift om endring i forskrift om Norgespris (15.12.2026)</a> – referansepris 45 øre/kWh ekskl. mva for 2027, bestilling til og med 20. januar gjelder fra 1. januar.</li>
+        <li><a href="https://lovdata.no/dokument/STV/forskrift/2026-12-14-2941" rel="noopener">Lovdata: Stortingsvedtak om avgift på elektrisk kraft for 2027</a> – 7,32 øre/kWh fra 1. januar 2027.</li>
         <li><a href="https://www.regjeringen.no/no/tema/energi/strom/sporsmal-og-svar-om-norgespris/id3089310/" rel="noopener">Spørsmål og svar om Norgespris</a> – tak på 5 000 kWh for bolig, 1 000 kWh for fritidsbolig, påslag og avgifter kommer i tillegg.</li>
         <li><a href="https://lovdata.no/dokument/SF/forskrift/2025-09-08-1791" rel="noopener">Forskrift om strømstønad</a> – terskel 77 øre og støttegrad 90 prosent for 2026.</li>
         <li><a href="https://www.skatteetaten.no/bedrift-og-organisasjon/avgifter/saravgifter/om/elektrisk-kraft/" rel="noopener">Skatteetaten: Avgift på elektrisk kraft</a> – 7,13 øre/kWh i 2026.</li>
       </ul>
-      <p class="small">Kalkulatoren er et regneverktøy, ikke økonomisk rådgivning. Spotprisen du legger inn er et gjennomsnitt for måneden; den faktiske støtten beregnes per time og kan avvike noe. Sist kontrollert 4. desember 2026.</p>
+      <p class="small">Kalkulatoren er et regneverktøy, ikke økonomisk rådgivning. Spotprisen du legger inn er et gjennomsnitt for måneden; den faktiske støtten beregnes per time og kan avvike noe. Sist kontrollert 23. desember 2026.</p>
     </div>
   </section>
 </div>
@@ -333,7 +336,7 @@ Brytningspunkt ved flat pris = 40 øre/kWh</div>
 
 <section class="section rc-method" id="rc-method">
   <h2>Slik regner vi – og hva som ikke er med</h2>
-  <p><b>Strømkostnad = forbruk (kWh) × strømpris + elavgift + mva</b>, minus strømstøtte for den delen av prisen som ligger over 77 øre/kWh (90 prosent dekkes), men bare for de første 5 000 kWh per måned. Norgespris på 40 øre/kWh sammenlignes med spotpris + støtte for samme forbruk, og brytningspunktet er forbruket der de to koster det samme.</p><ul><li>Strømstøtten regnes måned for måned ut fra månedens gjennomsnittspris i prisområdet; her fordeles årsforbruket jevnt over året.</li><li>Nettleie, påslag fra leverandøren og avtalegebyr er ikke med mindre du legger dem inn selv.</li><li>Elavgift og mva er satsene for 2026; de endres ved årsskiftet, og Norgespris gjelder bare husholdninger som oppfyller vilkårene.</li><li>Beregningen er et anslag, ikke et tilbud fra nettselskapet ditt.</li></ul>
+  <p><b>Strømkostnad = forbruk (kWh) × strømpris + elavgift + mva</b>, minus strømstøtte for den delen av prisen som ligger over 77 øre/kWh (90 prosent dekkes), men bare for de første 5 000 kWh per måned. Norgespris på 40 øre/kWh sammenlignes med spotpris + støtte for samme forbruk, og brytningspunktet er forbruket der de to koster det samme.</p><ul><li>Strømstøtten regnes måned for måned ut fra månedens gjennomsnittspris i prisområdet; her fordeles årsforbruket jevnt over året.</li><li>Nettleie, påslag fra leverandøren og avtalegebyr er ikke med mindre du legger dem inn selv.</li><li>Elavgiften er 7,13 øre/kWh i 2026 og 7,32 øre/kWh i 2027; mva er 25 prosent begge år. Norgespris gjelder bare husholdninger som oppfyller vilkårene.</li><li>Beregningen er et anslag, ikke et tilbud fra nettselskapet ditt.</li></ul>
 </section>
 <footer class="site-footer">
   <div class="wrap">
@@ -359,7 +362,7 @@ Brytningspunkt ved flat pris = 40 øre/kWh</div>
         </ul>
       </div>
     </div>
-    <p class="foot-note">© 2026 Kraftpris Lab · Satser kontrollert 4. desember 2026 · Ikke tilknyttet regjeringen eller NVE.</p>
+    <p class="foot-note">© 2026 Kraftpris Lab · Satser kontrollert 23. desember 2026 · Ikke tilknyttet regjeringen eller NVE.</p>
   </div>
 <p class="rc-shop" style="margin:16px 0 0;font:inherit;line-height:1.6;opacity:.9"><a href="https://7118239603124.gumroad.com/" target="_blank" rel="sponsored noopener" style="color:inherit">Kits og utskrivbare puslespillbøker</a><span style="opacity:.7"> · Gumroad</span></p>
   <nav class="rc-legal" data-rc-legal="1" aria-label="Om siden" style="margin:18px 0 0;padding-top:12px;font-size:13.5px;line-height:1.9"><a href="https://rulecalc.io/en/about.html">Om</a> &middot; <a href="https://rulecalc.io/en/terms.html">Vilkår</a> &middot; <a href="https://rulecalc.io/en/contact.html">Kontakt</a></nav>
@@ -377,7 +380,7 @@ Brytningspunkt ved flat pris = 40 øre/kWh</div>
 
   var RATES = {
     2026: {np:40, threshold:77, elavgift:7.13, enova:1.0, mva:0.25},
-    2027: {np:45, threshold:79, elavgift:7.13, enova:1.0, mva:0.25}
+    2027: {np:45, threshold:79, elavgift:7.32, enova:1.0, mva:0.25}
   };
 
   function readInputs(){
@@ -577,7 +580,7 @@ Brytningspunkt ved flat pris = 40 øre/kWh</div>
       'Strømstøtte: ' + kr(c.st) + ' per måned',
       'Billigst: ' + (c.winner === 'np' ? 'Norgespris' : 'Strømstøtte') + ', ' + kr(Math.abs(c.diff)) + ' spart per måned',
       'Brytningspunkt: ' + ore(be) + ' spotpris',
-      'Kontrollert 4. desember 2026 · rulecalc.io/no-calc/'
+      'Kontrollert 23. desember 2026 · rulecalc.io/no-calc/'
     ];
     var text = lines.join('\n');
     if (navigator.clipboard && navigator.clipboard.writeText){
